@@ -95,6 +95,7 @@ public:
     bool Init(VkContext* ctx, uint64_t program_id = 0, bool compute_prewarm = false);
 #ifdef MARIACHII_HOST_BUILD
     friend struct MipFeedbackTest;
+    friend struct PresentShutdownTest;
     size_t replay_staging_bytes = 0;
     bool replay_compare_targets = false;
     bool replay_mesh_reserve = false;
@@ -519,6 +520,8 @@ public:
         next_present_seq_ = pres_seq;
     }
     void FlushPendingPresents();
+    // Drain queued presents and detach their callbacks after the last producer exits.
+    void ShutdownPresentation();
     void SetForcePassDump(bool en) { force_pass_dump_ = en; }
     void SetForceReadback(bool en) { force_readback_ = en; }
     void SetForceSsboBlockHash(bool en) { force_ssbo_block_hash_ = en; }
