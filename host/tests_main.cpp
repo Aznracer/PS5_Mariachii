@@ -2920,9 +2920,9 @@ void TestImageRegistryAndGob() {
         ImageRegistry sreg;
         sreg.Clear();
         sreg.AddRt(4u, 0x50000000ull, 2560u, 1440u, VK_FORMAT_R8G8B8A8_UNORM, false, 100ull,
-                   false, false, true, true, true);
+                   false, false, true, true, UINT64_MAX, 0ull, true);
         sreg.AddRt(5u, 0x51000000ull, 2560u, 1440u, VK_FORMAT_R8G8B8A8_UNORM, false, 100ull,
-                   false, false, true, true, false);
+                   false, false, true, true, UINT64_MAX, 0ull, false);
         sreg.Finalize();
         SurfaceQuery q{};
         q.gpu_va = 0x50000000ull; q.width = 2560u; q.height = 1440u; q.tex_type = 1u;
