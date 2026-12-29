@@ -123,6 +123,7 @@ bool ParseRgbExpect(const char* spec, RgbExpect* out) {
 
 } // namespace
 
+int RunHdHapticsSelfTest();
 int RunCoreSchedSelfTest();
 int RunMultiPadSelfTest();
 int RunKeyboardSelfTest();
@@ -131,6 +132,9 @@ int RunGameLanguageSelfTest();
 int RunGpuUnmapSelfTest();
 
 int main(int argc, char** argv) {
+    if (argc >= 2 && std::strcmp(argv[1], "--hd-haptics-self-test") == 0) {
+        return RunHdHapticsSelfTest();
+    }
     if (argc >= 2 && std::strcmp(argv[1], "--core-sched-self-test") == 0) {
         return RunCoreSchedSelfTest();
     }
