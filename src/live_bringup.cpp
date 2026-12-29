@@ -263,7 +263,8 @@ bool RunLiveTitleBringUp(memory::GuestMemory& mem, const char* title_name, const
     }
     bool gpu_ready = false;
     if (vk_ctx && vk_ctx->device) {
-        if (recorder->Init(vk_ctx, pso_program_id)) {
+        const bool prewarm = ui_cfg && ui_cfg->shader_disk_cache && ui_cfg->compute_prewarm;
+        if (recorder->Init(vk_ctx, pso_program_id, prewarm)) {
             recorder->SetDebugState(debug_server->State());
             if (ui_cfg && ui_cfg->compile_timeout_guard) {
                 // Allow one second of normal guest time for each blocking batch.
