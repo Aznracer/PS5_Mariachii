@@ -4336,6 +4336,7 @@ FrameTimings ParallelRecorder::RenderFrameParallel(const std::vector<PassBatch>&
                             if (view == rt.view_r32_uint) format = VK_FORMAT_R32_UINT;
                             else if (view == rt.view_e5b9g9r9) format = VK_FORMAT_E5B9G9R9_UFLOAT_PACK32;
                             else if (view == rt.view_unorm) format = tegra::SrgbToUnormAlias(rt.vk_fmt);
+                            else if (view == rt.view_srgb) format = tegra::UnormToSrgbAlias(rt.vk_fmt);
                             if (format == VK_FORMAT_UNDEFINED) format = rt.vk_fmt;
                         }
                         record_scan_image(true, static_cast<uint32_t>(ci), static_cast<uint32_t>(bi),

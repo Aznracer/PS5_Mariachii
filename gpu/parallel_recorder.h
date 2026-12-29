@@ -694,6 +694,7 @@ public:
                             rt_pool_[s].cpu_seed_dirty = false;
                             rt_pool_[s].tex.gpu_va = 0ull;
                             rt_pool_[s].tex_unorm.gpu_va = 0ull;
+                            rt_pool_[s].tex_srgb.gpu_va = 0ull;
                             rt_pool_[s].tex_e5b9g9r9.gpu_va = 0ull;
                             rt_pool_[s].tex_r32_uint.gpu_va = 0ull;
                             any = true;
@@ -2256,6 +2257,7 @@ private:
     struct RetiredRtImg {
         VkImageView view = VK_NULL_HANDLE;
         VkImageView view_unorm = VK_NULL_HANDLE;
+        VkImageView view_srgb = VK_NULL_HANDLE;
         VkImage image = VK_NULL_HANDLE;
         VkDeviceMemory mem = VK_NULL_HANDLE;
         uint64_t retire_frame = 0;
@@ -2429,10 +2431,12 @@ private:
         VkDeviceMemory mem = VK_NULL_HANDLE;
         VkImageView view = VK_NULL_HANDLE;
         VkImageView view_unorm = VK_NULL_HANDLE;
+        VkImageView view_srgb = VK_NULL_HANDLE;   // UNORM 8-bit target: its sRGB alias, for sRGB TICs
         VkImageView view_e5b9g9r9 = VK_NULL_HANDLE;
         VkImageView view_r32_uint = VK_NULL_HANDLE;
         CachedTexture tex{};
         CachedTexture tex_unorm{};
+        CachedTexture tex_srgb{};
         CachedTexture tex_e5b9g9r9{};
         CachedTexture tex_r32_uint{};
         SwizzledViewTable* swiz_table = nullptr;
@@ -2628,7 +2632,8 @@ private:
                                           (r.is_srgb && r.view_unorm != VK_NULL_HANDLE)
                                               ? tegra::SrgbToUnormAlias(r.vk_fmt)
                                               : r.vk_fmt),
-                                      eff_rf, r.rt_cpu_va);
+                                      eff_rf, r.rt_cpu_va,
+                                      r.view_srgb != VK_NULL_HANDLE);
             }
         }
         for (uint32_t ds = 0u; ds < depth_pool_active_; ++ds) {
@@ -2705,6 +2710,7 @@ private:
             if (m.view == SurfaceViewVariant::R32Uint && r.view_r32_uint != VK_NULL_HANDLE) return &r.tex_r32_uint;
             if (m.view == SurfaceViewVariant::E5B9G9R9 && r.view_e5b9g9r9 != VK_NULL_HANDLE) return &r.tex_e5b9g9r9;
             if (m.view == SurfaceViewVariant::Unorm && r.view_unorm != VK_NULL_HANDLE) return &r.tex_unorm;
+            if (m.view == SurfaceViewVariant::Srgb && r.view_srgb != VK_NULL_HANDLE) return &r.tex_srgb;
             return &r.tex;
         }
         if (m.kind == SurfaceKind::Depth && m.slot < depth_pool_active_) {
